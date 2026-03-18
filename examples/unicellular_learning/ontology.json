@@ -1,0 +1,40 @@
+{
+  "schemes": [
+    {
+      "name": "organism",
+      "description": "Primary organisms or biological systems discussed by the record.",
+      "multi_value": true,
+      "terms": [
+        {"slug": "paramecium", "label": "Paramecium"},
+        {"slug": "stentor", "label": "Stentor"},
+        {"slug": "physarum", "label": "Physarum"},
+        {"slug": "amoeba", "label": "Amoeba"},
+        {"slug": "bacteria", "label": "Bacteria"},
+        {"slug": "single_neuron", "label": "Single neuron"}
+      ]
+    },
+    {
+      "name": "learning_type",
+      "description": "Learning or plasticity phenomena discussed in the paper.",
+      "multi_value": true,
+      "terms": [
+        {"slug": "habituation", "label": "Habituation"},
+        {"slug": "sensitization", "label": "Sensitization"},
+        {"slug": "classical_conditioning", "label": "Classical conditioning"},
+        {"slug": "operant_conditioning", "label": "Operant conditioning"},
+        {"slug": "associative_learning", "label": "Associative learning"},
+        {"slug": "behavioral_plasticity", "label": "Behavioral plasticity"}
+      ]
+    },
+    {
+      "name": "relevance_tier",
+      "description": "How directly the paper bears on the review argument.",
+      "multi_value": false,
+      "terms": [
+        {"slug": "core", "label": "Core"},
+        {"slug": "supporting", "label": "Supporting"},
+        {"slug": "peripheral", "label": "Peripheral"}
+      ]
+    }
+  ]
+}

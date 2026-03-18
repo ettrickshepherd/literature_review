@@ -1,0 +1,106 @@
+[project]
+name = "Example Literature Review"
+slug = "example-literature-review"
+description = "Generic agent-assisted literature review with staged QA gates."
+
+[storage]
+root_dir = "."
+database_path = "./state/literature_review.db"
+artifacts_dir = "./state/artifacts"
+reports_dir = "./state/reports"
+raw_dir = "./state/raw"
+
+[[sources]]
+name = "manual"
+type = "manual"
+enabled = true
+
+[[sources]]
+name = "pubmed"
+type = "pubmed"
+enabled = true
+api_key_env = "NCBI_API_KEY"
+email_env = "NCBI_EMAIL"
+rate_limit_seconds = 0.34
+
+[[sources]]
+name = "semantic_scholar"
+type = "semantic_scholar"
+enabled = true
+api_key_env = "S2_API_KEY"
+rate_limit_seconds = 1.0
+
+[[sources]]
+name = "crossref"
+type = "crossref"
+enabled = true
+rate_limit_seconds = 0.2
+
+[[sources]]
+name = "openalex"
+type = "openalex"
+enabled = true
+rate_limit_seconds = 0.2
+mailto = "replace-me@example.com"
+
+[[parsers]]
+name = "pypdf"
+type = "pypdf"
+enabled = true
+
+[[parsers]]
+name = "opendataloader"
+type = "opendataloader_pdf"
+enabled = false
+command = "./scripts/run_opendataloader_pdf.sh"
+
+[[parsers]]
+name = "landingai"
+type = "landingai_ade"
+enabled = false
+
+[review.defaults]
+decision_labels = ["include", "exclude", "maybe"]
+output_schema_version = "1.0.0"
+
+[review.stages.title_abstract]
+rule_set = "generic_title_abstract"
+rule_version = "1.0.0"
+rule_file = "./rules/title_abstract_review.md"
+cohort_sql = "current_decision IS NULL"
+batch_size = 8
+sample_size = 12
+review_limit = 200
+commit_mode = "trial"
+missing_abstract_policy = "title_only"
+uncertain_decision = "maybe"
+qa_sample_size = 12
+min_accuracy = 0.9
+output_schema_version = "1.0.0"
+
+[review.stages.title_abstract.model]
+provider = "mock"
+model = "mock-conservative"
+temperature = 0.0
+max_tokens = 1500
+
+[review.stages.maybe_escalation]
+rule_set = "generic_maybe_escalation"
+rule_version = "1.0.0"
+rule_file = "./rules/maybe_escalation_review.md"
+cohort_sql = "current_decision = 'maybe'"
+batch_size = 6
+sample_size = 10
+review_limit = 100
+commit_mode = "trial"
+missing_abstract_policy = "title_only"
+uncertain_decision = "maybe"
+qa_sample_size = 10
+min_accuracy = 0.92
+output_schema_version = "1.0.0"
+
+[review.stages.maybe_escalation.model]
+provider = "mock"
+model = "mock-conservative"
+temperature = 0.0
+max_tokens = 2000
